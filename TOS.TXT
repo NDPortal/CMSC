@@ -98,20 +98,50 @@ We aren’t responsible for items lost because an account was shared or compromi
 
 We use this to sign you in, run matchmaking and trading, stop cheating and abuse, keep servers stable and enforce these terms. We don’t sell or rent your data, and we don’t use advertising trackers or third-party analytics.
 
-The launcher connects to Microsoft, Xbox and Minecraft for sign-in and skins, GitHub to download these terms, and Railway for updates and announcements. Railway processes technical connection information and temporary launcher sessions, but does not receive your Microsoft or Minecraft login tokens. We share data only with our hosting providers and these services as needed to run CS:MC, or when a law, court order or valid legal request requires it, or to defend our systems against serious attacks.
+The launcher connects to Microsoft, Xbox and Minecraft for sign-in and skins, GitHub to download these terms, and our launcher backend on Railway. The backend handles updates, announcements and temporary sessions, and also processes and stores the launcher activity, IP ban records and crash reports described below. This storage survives backend restarts. We share data only with our hosting providers and these services as needed to run CS:MC, or when a law, court order or valid legal request requires it, or to defend our systems against serious attacks.
+
+### Launcher activity
+
+When you launch Minecraft through CS:MC, our Railway backend verifies your Minecraft account and records your Minecraft UUID, username, IP address, launch time and total time played. We use this to count distinct Minecraft accounts that have launched the game, calculate combined play hours, run the launcher and enforce IP bans. The lifetime player count is based on UUID, so launching again doesn’t count you twice. These are our own statistics, not advertising analytics.
+
+### Crash reports
+
+If Minecraft closes abnormally, the launcher may upload a new Minecraft crash report or Java (JVM) fatal error report, with your Minecraft username, UUID, upload time and exit code. It doesn’t upload routine game logs or reports from successful exits. Reports may describe Minecraft, mods, Java, your operating system, your hardware and code errors (stack traces). The launcher and backend try to remove credentials, local file paths and connection or chat details before storing a report, but this automatic removal may miss some personal details.
+
+### Sign-in and verification
+
+Microsoft and Minecraft login tokens go directly to their official services and to Minecraft on your device, not to our Railway backend. Our backend uses Minecraft’s session authentication service to confirm your account and issues its own short-lived launcher credentials and temporary launch-session tokens. Temporary launch-session tokens are stored on the server as one-way cryptographic hashes. Authorized administrators can access launcher activity, connection records, bans and crash reports for operations, security, support and debugging.
 
 ## 12. Privacy: where your data goes and how long we keep it
 
-Our game servers are hosted by Hetzner Online GmbH, mainly in Germany and Finland. Your connection data and game traffic pass through Hetzner’s systems so the game can work and be protected from attacks. Our launcher backend is hosted by Railway in Amsterdam, Netherlands. According to Railway’s published support guidance, service logs, including IP addresses and app details, are stored in the United States for 90 days and then automatically deleted.
+Our game servers are hosted by Hetzner Online GmbH, mainly in Germany and Finland. Your connection data and game traffic pass through Hetzner’s systems so the game can work and be protected from attacks. Our launcher backend is hosted by Railway in Amsterdam, Netherlands, and stores the launcher records described in section 11. According to Railway’s published support guidance, service logs, including IP addresses and app details, are stored in the United States for 90 days and then automatically deleted.
 
 If you’re in Saudi Arabia, this means your data is transferred outside the Kingdom. We make this transfer because it’s needed to provide the game you asked for, limit it to what’s necessary and follow the Saudi Personal Data Protection Law (PDPL) and its transfer rules. We protect it with encryption in transit, firewalls and access controls. For players in the European Economic Area (EEA), the Hetzner game hosting stays inside the EEA, but Railway data may be processed outside it.
 
 How long we keep data:
 
+### Game servers
+
 - Game server and IP logs: about 14 to 30 days
-- Launcher (Railway) logs: 90 days
 - Anti-cheat logs: up to 90 days
 - Profile, inventory and economy data: until we shut down the project and delete everything
+
+### Launcher
+
+- IP records: each launch record (username, UUID and IP address) is deleted 90 days after it was created. A later launch creates a new record and doesn’t extend older ones.
+- IP bans: the banned IP address, linked username and ban history are kept while the ban is active, even beyond 90 days. After an unban, they are deleted 90 days later. If a new ban happens during that time, they are kept while the new ban is active.
+- Crash reports: each report and its account details are deleted 90 days after upload.
+- Lifetime statistics: the list of launched UUIDs, the first launch date and total playtime are kept for the life of the project, subject to your deletion rights. The lifetime totals table doesn’t keep your username or IP address.
+- Launch sessions: verified sessions (UUID, username, IP address and time played) are removed after the exit report window, up to 24 hours after exit, and expire no later than seven days after creation.
+- Verification challenges: up to five minutes.
+- Announcement sessions: they expire after ten minutes without a valid refresh (preview sessions may expire under their own limit).
+- Admin log viewer: it shows a limited window of app output held in memory since the backend last started, and clears on restart.
+
+Expired records are deleted automatically while the backend is running, or the next time it starts after downtime.
+
+### Railway’s own logs
+
+Railway keeps its logs separately from our records. Our cleanup doesn’t control Railway’s logs or backups, so we can’t promise immediate deletion from them.
 
 ## 13. Your privacy rights
 
@@ -122,7 +152,7 @@ Players in Saudi Arabia are covered by the PDPL, players in the EEA by the GDPR,
 - delete it
 - restrict or object to its use
 
-We may limit or refuse a request where the law allows, for example to keep the game secure, investigate cheating or ban evasion, handle legal claims or meet legal duties. We’ll ask you to prove the account is yours. Deleting your account permanently removes your username record, credits and items.
+We may limit or refuse a request where the law allows, for example to keep the game secure, investigate cheating or ban evasion, handle legal claims or meet legal duties. We’ll ask you to prove the account is yours. Deleting your account permanently removes your username record, credits and items. Where applicable, it also covers your launcher records, including launch records, crash reports and your UUID in the lifetime statistics. Some records, such as an active IP ban, may be kept where the law allows.
 
 CS:MC is not meant for children under 13. If we learn we collected a younger child’s data without verified parental consent, we’ll delete it.
 
