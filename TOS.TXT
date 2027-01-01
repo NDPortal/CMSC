@@ -1,6 +1,6 @@
 # CS:MC Terms of Service and Privacy Notice
 
-Last updated: December 31, 2026
+Last updated: January 1, 2027
 
 These are the rules for the CS:MC launcher, game and servers. In this document, “we” and “us” mean the CS:MC team, and “you” means the player. By installing CS:MC, running the launcher or connecting to our servers, you agree to these terms. If you don’t agree, please don’t use CS:MC.
 
@@ -90,25 +90,26 @@ We aren’t responsible for items lost because an account was shared or compromi
 
 ## 11. Privacy: what we collect
 
-- Account details: Minecraft username and UUID. We don’t store sign-in data.
+- Account details: Minecraft username and UUID. We don’t store Microsoft or Minecraft passwords or login tokens on our servers.
 - Connection data: IP address, port and connection times.
 - Economy data: skins, loadouts, credit balance, item history, market listings and transactions, and trade offers (usernames, item IDs and notes up to 128 characters).
 - Anti-cheat data: username, type of suspected cheat, movement and combat measurements and timestamps.
-- On your device: settings, preferences, cache files and session tokens.
+- On your device: settings, preferences, cache files, playtime, session counts and recent session dates. Login tokens are only held temporarily in memory and passed to Minecraft.
 
 We use this to sign you in, run matchmaking and trading, stop cheating and abuse, keep servers stable and enforce these terms. We don’t sell or rent your data, and we don’t use advertising trackers or third-party analytics.
 
-We share data only with our hosting provider, or when a law, court order or valid legal request requires it, or to defend our systems against serious attacks.
+The launcher connects to Microsoft, Xbox and Minecraft for sign-in and skins, GitHub to download these terms, and Railway for updates and announcements. Railway processes technical connection information and temporary launcher sessions, but does not receive your Microsoft or Minecraft login tokens. We share data only with our hosting providers and these services as needed to run CS:MC, or when a law, court order or valid legal request requires it, or to defend our systems against serious attacks.
 
 ## 12. Privacy: where your data goes and how long we keep it
 
-Our servers are hosted by Hetzner Online GmbH, mainly in Germany and Finland. Your connection data and game traffic pass through Hetzner’s systems so the game can work and be protected from attacks.
+Our game servers are hosted by Hetzner Online GmbH, mainly in Germany and Finland. Your connection data and game traffic pass through Hetzner’s systems so the game can work and be protected from attacks. Our launcher backend is hosted by Railway in Amsterdam, Netherlands. According to Railway’s published support guidance, service logs, including IP addresses and app details, are stored in the United States for 90 days and then automatically deleted.
 
-If you’re in Saudi Arabia, this means your data is transferred outside the Kingdom. We make this transfer because it’s needed to provide the game you asked for, limit it to what’s necessary and follow the Saudi Personal Data Protection Law (PDPL) and its transfer rules. We protect it with encryption in transit, firewalls and access controls. For players in the European Economic Area (EEA), this hosting stays inside the EEA.
+If you’re in Saudi Arabia, this means your data is transferred outside the Kingdom. We make this transfer because it’s needed to provide the game you asked for, limit it to what’s necessary and follow the Saudi Personal Data Protection Law (PDPL) and its transfer rules. We protect it with encryption in transit, firewalls and access controls. For players in the European Economic Area (EEA), the Hetzner game hosting stays inside the EEA, but Railway data may be processed outside it.
 
 How long we keep data:
 
-- Server and IP logs: about 14 to 30 days
+- Game server and IP logs: about 14 to 30 days
+- Launcher (Railway) logs: 90 days
 - Anti-cheat logs: up to 90 days
 - Profile, inventory and economy data: until we shut down the project and delete everything
 
